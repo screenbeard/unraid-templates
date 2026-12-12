@@ -5,7 +5,7 @@
   on the Unraid flash drive, then Docker → Add Container → Template: hushbang.
   It pulls the public image; to use your own build, change Repository
   (see README → Docker). The Community Applications copy lives in
-  screenbeard/unraid-templates; keep the two identical.
+  screenbeard/unraid-templates (mirrored to GitHub); keep the two identical.
 -->
 <Container version="2">
   <Name>hushbang</Name>
@@ -21,7 +21,7 @@
   <Overview>A simple search launchpad that gives you shortcuts to search engines around the web, and personal search suggestions so you never have to compromise on your privacy for convenience. Searches with a !bang (Kagi&apos;s list: !w, !gh, !yt…) go straight to that site in one redirect; everything else goes to your default. Suggestions come from Wikipedia titles ranked by hourly pageviews, next-word continuation, and optional per-profile history, all computed on your server. On first start it downloads and builds its own data (about 3 GB of downloads; usable within a minute, complete in about 20 minutes on a fast connection). Set the User-Agent contact first: Wikimedia requires it, and nothing is downloaded without it.</Overview>
   <Category>Network:Web Tools:</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
-  <TemplateURL>https://repositories.geekorium.au/screenbeard/unraid-templates/raw/branch/main/templates/hushbang.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/screenbeard/unraid-templates/main/templates/hushbang.xml</TemplateURL>
   <Icon>https://repositories.geekorium.au/screenbeard/hushbang/raw/branch/main/assets/icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
