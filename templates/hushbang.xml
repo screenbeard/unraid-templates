@@ -15,7 +15,7 @@
   <MyIP/>
   <Shell/>
   <Privileged>false</Privileged>
-  <Support>https://repositories.geekorium.au/screenbeard/hushbang/issues</Support>
+  <Support>https://forums.unraid.net/topic/201593-support-hushbang-a-simple-search-launchpad-with-personal-search-suggestions/</Support>
   <Project>https://repositories.geekorium.au/screenbeard/hushbang</Project>
   <ReadMe>https://repositories.geekorium.au/screenbeard/hushbang#readme</ReadMe>
   <Overview>A simple search launchpad that gives you shortcuts to search engines around the web, and personal search suggestions so you never have to compromise on your privacy for convenience. Searches with a !bang (Kagi&apos;s list: !w, !gh, !yt…) go straight to that site in one redirect; everything else goes to your default. Suggestions come from Wikipedia titles ranked by hourly pageviews, next-word continuation, and optional per-profile history, all computed on your server. On first start it downloads and builds its own data (about 3 GB of downloads; usable within a minute, complete in about 20 minutes on a fast connection). Set the User-Agent contact first: Wikimedia requires it, and nothing is downloaded without it.</Overview>
