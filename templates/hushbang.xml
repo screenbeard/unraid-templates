@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!--
+  Unraid Docker template for hushbang.
+  Install: copy to /boot/config/plugins/dockerMan/templates-user/my-hushbang.xml
+  on the Unraid flash drive, then Docker → Add Container → Template: hushbang.
+  It pulls the public image; to use your own build, change Repository
+  (see README → Docker). The Community Applications copy lives in
+  screenbeard/unraid-templates; keep the two identical.
+-->
+<Container version="2">
+  <Name>hushbang</Name>
+  <Repository>repositories.geekorium.au/screenbeard/hushbang:latest</Repository>
+  <Registry>https://repositories.geekorium.au/screenbeard/-/packages/container/hushbang</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell/>
+  <Privileged>false</Privileged>
+  <Support>https://repositories.geekorium.au/screenbeard/hushbang/issues</Support>
+  <Project>https://repositories.geekorium.au/screenbeard/hushbang</Project>
+  <ReadMe>https://repositories.geekorium.au/screenbeard/hushbang#readme</ReadMe>
+  <Overview>A simple search launchpad that gives you shortcuts to search engines around the web, and personal search suggestions so you never have to compromise on your privacy for convenience. Searches with a !bang (Kagi&apos;s list: !w, !gh, !yt…) go straight to that site in one redirect; everything else goes to your default. Suggestions come from Wikipedia titles ranked by hourly pageviews, next-word continuation, and optional per-profile history, all computed on your server. On first start it downloads and builds its own data (about 3 GB of downloads; usable within a minute, complete in about 20 minutes on a fast connection). Set the User-Agent contact first: Wikimedia requires it, and nothing is downloaded without it.</Overview>
+  <Category>Network:Web Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://repositories.geekorium.au/screenbeard/unraid-templates/raw/branch/main/templates/hushbang.xml</TemplateURL>
+  <Icon>https://repositories.geekorium.au/screenbeard/hushbang/raw/branch/main/assets/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="HTTP port" Target="8080" Default="8080" Mode="tcp" Description="Suggestion API. Put it behind your reverse proxy for HTTPS." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/hushbang" Mode="rw" Description="Indexes, pageview state, history database and its key, downloaded dumps and the optional config.toml. Owned by nobody:users (99:100). About 1.1 GB; jobs peak at 2.5 GB of memory." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/hushbang</Config>
+  <Config Name="User-Agent contact" Target="HUSHBANG_FETCH__USER_AGENT_CONTACT" Default="" Description="REQUIRED before any download: an email address or URL, sent in the User-Agent per Wikimedia's policy." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Public URL" Target="HUSHBANG_PUBLIC_URL" Default="" Description="Public base URL through your reverse proxy, e.g. https://suggest.example. Enables /opensearch.xml and ready-made URLs from `new-profile`." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Bangs" Target="HUSHBANG_BANGS__ENABLED" Default="true" Description="true = /search resolves !bangs (Kagi&apos;s list, built in): `!w rust` goes straight to Wikipedia, in one redirect; searches without a bang go to Default bang. false = everything goes to Search redirect." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="Default bang" Target="HUSHBANG_BANGS__DEFAULT" Default="ddg" Description="Where searches without a bang go, e.g. ddg, g, w." Type="Variable" Display="always" Required="false" Mask="false">ddg</Config>
+  <Config Name="Search redirect" Target="HUSHBANG_SEARCH_REDIRECT" Default="" Description="Only used when Bangs is false: your search engine with %s for the query, e.g. https://search.example/?q=%s." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Bang list URL" Target="HUSHBANG_BANGS__UPDATE_URL" Default="" Description="Optional: refresh the bang list weekly from this Kagi-format URL, e.g. https://raw.githubusercontent.com/kagisearch/bangs/main/data/bangs.json. Empty = the list built into the image." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Token" Target="HUSHBANG_TOKEN" Default="" Description="Optional. Only needed if the service is reachable from the internet: when set, /suggest, /search and /history require it as ?t=. Leave empty on a home network." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="CORS origins" Target="HUSHBANG_CORS_ORIGINS" Default="" Description="Origins allowed to call the API from a web page, as a list: [&quot;https://search.example&quot;]. Not needed for browser search-bar suggestions." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Title source" Target="HUSHBANG_ENTITIES__SOURCE" Default="all-titles" Description="all-titles (~110 MB download) or page-sql (~2.6 GB; redirects become aliases of their article)." Type="Variable" Display="advanced" Required="false" Mask="false">all-titles</Config>
+  <Config Name="Log level" Target="HUSHBANG_LOG" Default="info,tower_http=warn" Description="tracing filter, e.g. debug." Type="Variable" Display="advanced" Required="false" Mask="false">info,tower_http=warn</Config>
+</Container>
