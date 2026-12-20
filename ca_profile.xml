@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <CommunityApplications>
   <Profile>Self-hosted tools that keep to themselves. Maintainer of hushbang, private search suggestions and !bangs for your own server.</Profile>
-  <Icon>https://repositories.geekorium.au/screenbeard/hushbang/raw/branch/main/assets/icon.png</Icon>
+  <Icon>https://raw.githubusercontent.com/screenbeard/unraid-templates/main/images/shared-icon-icon.png</Icon>
   <WebPage>https://repositories.geekorium.au/screenbeard</WebPage>
   <Forum>https://forums.unraid.net/topic/201593-support-hushbang-a-simple-search-launchpad-with-personal-search-suggestions/</Forum>
 </CommunityApplications>
