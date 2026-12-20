@@ -22,7 +22,7 @@
   <Category>Network:Web Tools:</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/screenbeard/unraid-templates/main/templates/hushbang.xml</TemplateURL>
-  <Icon>https://repositories.geekorium.au/screenbeard/hushbang/raw/branch/main/assets/icon.png</Icon>
+  <Icon>https://raw.githubusercontent.com/screenbeard/unraid-templates/main/images/shared-icon-icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
