@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!--
+  Unraid Docker template for aventin.
+  Install: copy to /boot/config/plugins/dockerMan/templates-user/my-aventin.xml
+  on the Unraid flash drive, then Docker → Add Container → Template: aventin.
+  For a second instance, add another container from the same template with
+  its own Name, HTTP port and Data folder.
+  It pulls the public image; to use your own build, change Repository
+  (see docs/deploying.md). The Community Applications copy lives in
+  screenbeard/unraid-templates (mirrored to GitHub); keep the two identical.
+-->
+<Container version="2">
+  <Name>aventin</Name>
+  <Repository>repositories.geekorium.au/screenbeard/aventin:latest</Repository>
+  <Registry>https://repositories.geekorium.au/screenbeard/-/packages/container/aventin</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell/>
+  <Privileged>false</Privileged>
+  <Support>https://repositories.geekorium.au/screenbeard/aventin/issues</Support>
+  <Project>https://repositories.geekorium.au/screenbeard/aventin</Project>
+  <ReadMe>https://repositories.geekorium.au/screenbeard/aventin#readme</ReadMe>
+  <Overview>Put your posts on the fediverse. A tiny single-user ActivityPub server: people on Mastodon, GoToSocial, snac and the like follow @you@your.domain and see each post in full in their timeline. Posts come either from the built-in blog (Markdown chapters you drop into the posts folder, drip-published one per day on plain HTML pages with an Atom feed) or from an existing blog&apos;s Atom or RSS feed, federated as soon as each entry appears. Needs a public HTTPS hostname through your reverse proxy. Fill in Domain, Username and Display name, then either Start date and Publish time (built-in blog) or Feed URL (existing blog).</Overview>
+  <Category>Social: Network:Web</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/screenbeard/unraid-templates/main/templates/aventin.xml</TemplateURL>
+  <Icon>https://repositories.geekorium.au/screenbeard/aventin/raw/branch/main/assets/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="HTTP port" Target="8080" Default="8080" Mode="tcp" Description="Web and ActivityPub. Put it behind your reverse proxy for HTTPS, passing the Host header through unchanged." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/aventin" Mode="rw" Description="Signing key (back it up: losing it breaks every follow), database, the optional config.toml, and posts/ for the built-in blog. Owned by nobody:users (99:100)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/aventin</Config>
+  <Config Name="Domain" Target="AVENTIN_DOMAIN" Default="" Description="Public hostname this container is reached at over HTTPS, no https://, e.g. story.example.au. Can&apos;t change once people follow." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Username" Target="AVENTIN_USERNAME" Default="" Description="The name in the handle: story gives @story@&lt;domain&gt;. Can&apos;t change once people follow." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Display name" Target="AVENTIN_DISPLAY_NAME" Default="" Description="Name shown on the profile, e.g. A Story, Daily." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Handle domain" Target="AVENTIN_HANDLE_DOMAIN" Default="" Description="Optional: a shorter domain for the handle, e.g. example.au for @story@example.au. That domain must redirect WebFinger here (docs/handles.md). Decide before anyone follows." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Bio" Target="AVENTIN_SUMMARY" Default="" Description="Profile text, HTML allowed, e.g. &lt;p&gt;A tiny serial, one chapter a day.&lt;/p&gt;" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Start date" Target="AVENTIN_BLOG__START_DATE" Default="" Description="Built-in blog: the day the first chapter goes live, YYYY-MM-DD. Leave empty when using Feed URL." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Publish time" Target="AVENTIN_BLOG__PUBLISH_TIME" Default="" Description="Built-in blog: local time each chapter goes live, HH:MM, e.g. 07:00, in the server&apos;s timezone (TZ). Leave empty when using Feed URL." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Feed URL" Target="AVENTIN_FEED__URL" Default="" Description="Existing blog: its Atom or RSS feed; each new entry is posted as soon as it appears. An internal address like http://192.168.1.10:8000/feed.xml works. Leave empty when using the built-in blog." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Blog home" Target="AVENTIN_FEED__HOME" Default="" Description="Existing blog: its public home page, e.g. https://blog.example.au/. Needed when Feed URL is an internal address." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Avatar URL" Target="AVENTIN_AVATAR_URL" Default="" Description="Optional profile picture, a public image URL: PNG, JPEG, GIF or WebP (not .ico or .svg)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Header URL" Target="AVENTIN_HEADER_URL" Default="" Description="Optional banner across the top of the profile, a public image URL." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Profile fields" Target="AVENTIN_PROFILE_FIELDS" Default="" Description="Optional labelled values on the profile, with | between them, e.g. Website = https://example.au/ | Where = Adelaide. A web address becomes a link Mastodon can verify if that page links back with rel=&quot;me&quot;." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Site title" Target="AVENTIN_BLOG__SITE_TITLE" Default="" Description="Built-in blog: title of the HTML pages and Atom feed. Empty = Display name." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Stylesheet" Target="AVENTIN_BLOG__STYLESHEET" Default="" Description="Built-in blog: URL of a stylesheet for the pages. Any classless CSS works. A file in the data folder's static/ folder is served from the site root: /style.css." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Logo" Target="AVENTIN_BLOG__LOGO" Default="" Description="Built-in blog: image beside the site title on every page, e.g. /logo.png for static/logo.png in the data folder." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Days between posts" Target="AVENTIN_BLOG__INTERVAL_DAYS" Default="" Description="Built-in blog: 1 = daily (the default)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Poll minutes" Target="AVENTIN_FEED__POLL_MINUTES" Default="" Description="Existing blog: minutes between feed checks (default 5)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Read-more text" Target="AVENTIN_FEED__READ_MORE" Default="" Description="Existing blog: link text added to posts when the feed only has a summary (default: Read the full post)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Quotes" Target="AVENTIN_QUOTES" Default="nobody|followers|anyone" Description="Who may quote your posts on Mastodon and other servers that ask first. Applies to posts sent after you change it." Type="Variable" Display="always" Required="false" Mask="false">nobody</Config>
+  <Config Name="Blocked domains" Target="AVENTIN_BLOCKED_DOMAINS" Default="" Description="Optional: servers to refuse and never deliver to, comma-separated, e.g. spam.example, other.example. Each covers its subdomains." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Log level" Target="AVENTIN_LOG" Default="aventin=info" Description="tracing filter, e.g. aventin=debug." Type="Variable" Display="advanced" Required="false" Mask="false">aventin=info</Config>
+</Container>
